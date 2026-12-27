@@ -38,6 +38,21 @@ public class DictionaryAndroidUnitTest {
     }
 
     @Test
+    public void dictionary_locationFilterSkipsSignsWithoutALocation() {
+        DictItem missing = new DictItem();
+        DictItem match = new DictItem();
+        match.location = "chest";
+        mDictionary.getWords().clear();
+        mDictionary.getWords().add(missing);
+        mDictionary.getWords().add(match);
+
+        mResults = mDictionary.getWordsByHandshape("", "chest");
+        assertEquals(1, mResults.size());
+        assertEquals(match, mResults.get(0));
+        assertEquals(2, mDictionary.getWordsByHandshape("", "").size());
+    }
+
+    @Test
     public void dictionary_getWordsExactMatchMainGloss() {
         mResults = mDictionary.getWords("Book");
         assertEquals(mResults.get(0).gloss, "book");

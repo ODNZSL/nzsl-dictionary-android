@@ -142,7 +142,7 @@ public class Dictionary {
         List<DictItem> r = new ArrayList<DictItem>(words.size());
         for (DictItem d : words) {
             if ((handshape == null || handshape.length() == 0 || d.handshape.equals(handshape))
-                    && (location == null || location.length() == 0 || d.location.equals(location))) {
+                    && (location == null || location.length() == 0 || location.equals(d.location))) {
                 r.add(d);
             }
         }
